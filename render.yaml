@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: secure-net-visualizer
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true

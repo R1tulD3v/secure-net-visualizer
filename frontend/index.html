@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECURE.NET // ENCRYPTION VISUALIZER</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">SECURE.NET <span style="font-size: 0.8em; color: var(--text-secondary)">// v2.0.4
+                    [SIMULATION]</span></div>
+            <div class="status-bar">
+                <div class="status-item">
+                    <div id="conn-led" class="status-led danger"></div>
+                    <span>LINK STATUS</span>
+                </div>
+                <div class="status-item">
+                    <div id="sec-led" class="status-led"></div>
+                    <span>ENCRYPTION</span>
+                </div>
+            </div>
+            <button id="reset-btn" class="danger">SYSTEM RESET</button>
+        </header>
+
+        <!-- Main Grid -->
+        <main class="main-grid">
+
+            <!-- SENDER (Alice) -->
+            <section class="panel sender-panel">
+                <h2>// NODE_A [SENDER]</h2>
+
+                <div class="control-group">
+                    <label>TARGET_ID</label>
+                    <input type="text" value="NODE_B" readonly style="color: #666">
+                </div>
+
+                <div class="control-group">
+                    <label>PLAINTEXT_INPUT</label>
+                    <textarea id="message-input" rows="4" placeholder="ENTER_PAYLOAD..."></textarea>
+                </div>
+
+                <div class="control-group">
+                    <button id="handshake-btn">INIT_HANDSHAKE()</button>
+                    <button id="send-btn" style="margin-top: 5px;">SEND_PACKET()</button>
+                </div>
+
+                <div class="control-group" style="flex: 1; display: flex; flex-direction: column;">
+                    <label>INTERNAL_MEMORY (HEX)</label>
+                    <div id="sender-hex" class="terminal-window" style="font-size: 0.7em; color: #555;">
+                        WAITING_FOR_INPUT...
+                    </div>
+                </div>
+            </section>
+
+            <!-- NETWORK (The Wire) -->
+            <section class="panel mid-panel">
+                <h2>// NETWORK_TRAFFIC_ANALYZER</h2>
+
+                <div class="attack-controls">
+                    <select id="attack-mode">
+                        <option value="NONE">MODE: PASSIVE (NORMAL)</option>
+                        <option value="EAVESDROP">MODE: SNIFFER (EAVESDROP)</option>
+                        <option value="MITM">MODE: INTERCEPTOR (MITM)</option>
+                        <option value="REPLAY">MODE: RECORDER (REPLAY)</option>
+                    </select>
+                    <button id="replay-trigger" class="danger" style="display: none;">REPLAY_LAST</button>
+                </div>
+
+                <div id="network-viz-container"
+                    style="flex: 1; border: 1px solid #333; position: relative; background: #000; margin-bottom: 10px;">
+                    <canvas id="network-canvas"></canvas>
+                    <div id="anim-overlay" style="position: absolute; top: 10px; left: 10px; pointer-events: none;">
+                        <span style="color: #00ff41; font-size: 0.7rem;">LIVE_MONITORING ACTIVE</span>
+                    </div>
+                </div>
+
+                <div class="terminal-window" id="packet-sniffer" style="height: 150px; flex: none;">
+                    <div
+                        style="position: sticky; top: 0; background: #000; border-bottom: 1px solid #333; padding-bottom: 5px; margin-bottom: 5px; font-weight: bold;">
+                        > CAPTURED_PACKETS
+                    </div>
+                    <div id="sniffer-content"></div>
+                </div>
+            </section>
+
+            <!-- RECEIVER (Bob) -->
+            <section class="panel receiver-panel">
+                <h2>// NODE_B [RECEIVER]</h2>
+
+                <div class="control-group" style="display: flex; justify-content: space-between; align-items: center;">
+                    <label>Auto-Decrypt</label>
+                    <input type="checkbox" id="auto-fetch" checked>
+                </div>
+
+                <div class="terminal-window" id="receiver-log" style="flex: 1;">
+                    <div style="color: #666;">// SYSTEM_READY</div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Log -->
+        <section class="panel bottom-panel">
+            <h2 style="font-size: 0.8rem; margin-bottom: 5px;">// GLOBAL_EVENT_LOG</h2>
+            <div id="global-log" class="terminal-window" style="font-family: 'Courier New', monospace;">
+                <div class="log-entry info">[SYSTEM] UI INITIALIZED...</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
